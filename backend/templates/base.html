@@ -1,0 +1,113 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SocialMedia</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<div class="main-layout">
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            SocialMedia
+        </div>
+
+        <div class="menu">
+
+            <a href="/" class="menu-item">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="/discover/" class="menu-item">
+                <i class="fa-solid fa-compass"></i>
+                Discover
+            </a>
+
+            <a href="/search/" class="menu-item">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search Users
+            </a>
+
+            <a href="/notifications/" class="menu-item">
+                <i class="fa-regular fa-bell"></i>
+                Notifications
+            </a>
+
+            <a href="/edit-profile/" class="menu-item">
+                <i class="fa-regular fa-user"></i>
+                Edit Profile
+            </a>
+
+        </div>
+
+        <a href="/logout/" class="logout-btn">
+            Logout
+        </a>
+
+    </aside>
+
+    <div class="content-area">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+
+            <form
+            class="search-form"
+            method="GET"
+            action="/search/"
+            >
+
+                <input
+                type="text"
+                name="q"
+                placeholder="Search users..."
+                >
+
+            </form>
+
+            <div class="top-user">
+
+                <div class="avatar">
+                    M
+                </div>
+
+                <span>
+                    manshi
+                </span>
+
+            </div>
+
+        </div>
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

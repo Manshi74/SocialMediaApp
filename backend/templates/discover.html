@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>
+        Discover Users
+    </h1>
+
+    <br>
+
+    <div class="follow-list">
+
+        {% for user in users %}
+
+        <div class="follow-user">
+
+            <div>
+
+                <b>
+                    {{ user.username }}
+                </b>
+
+                <br>
+
+                {{ user.email }}
+
+            </div>
+
+            <a href="/profile/{{ user.id }}/">
+
+                <button
+                class="follow-btn"
+                >
+                    View Profile
+                </button>
+
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

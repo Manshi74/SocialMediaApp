@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>
+        Notifications
+    </h1>
+
+    <br>
+
+    {% for notification in notifications %}
+
+    <div class="post-card">
+
+        <p>
+
+            {{ notification.message }}
+
+        </p>
+
+        <br>
+
+        <small>
+
+            {{ notification.created_at }}
+
+        </small>
+
+    </div>
+
+    {% empty %}
+
+    <div class="post-card">
+
+        No Notifications
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

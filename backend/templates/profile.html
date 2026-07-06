@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Profile</title>
+
+</head>
+
+<body>
+
+<h1>
+
+    {{ profile_user.username }}
+
+</h1>
+
+<p>
+
+    {{ profile_user.bio }}
+
+</p>
+
+<p>
+
+    Followers: {{ followers_count }}
+
+</p>
+
+<p>
+
+    Following: {{ following_count }}
+
+</p>
+
+{% if current_user.id != profile_user.id %}
+
+<form
+    method="POST"
+    action="/follow/{{ profile_user.id }}/"
+>
+
+    {% csrf_token %}
+
+    <button type="submit">
+
+        {% if is_following %}
+
+            Unfollow
+
+        {% else %}
+
+            Follow
+
+        {% endif %}
+
+    </button>
+
+</form>
+
+{% endif %}
+
+<br>
+
+{% if current_user.id == profile_user.id %}
+
+<a href="/edit-profile/">
+
+    Edit Profile
+
+</a>
+
+{% endif %}
+
+<hr>
+
+<h2>
+
+    Posts
+
+</h2>
+
+{% for post in posts %}
+
+<div>
+
+    <p>
+
+        {{ post.content }}
+
+    </p>
+
+    <small>
+
+        {{ post.created_at }}
+
+    </small>
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<a href="/">
+
+    Back To Feed
+
+</a>
+
+</body>
+
+</html>

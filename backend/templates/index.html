@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>{{ total_users }}</h2>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_posts }}</h2>
+            <p>Total Posts</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_comments }}</h2>
+            <p>Total Comments</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ total_likes }}</h2>
+            <p>Total Likes</p>
+        </div>
+
+    </div>
+
+    <div class="feed-layout">
+
+        <div>
+
+            <div class="post-box">
+
+                <form
+                method="POST"
+                action="/create-post/"
+                >
+
+                    {% csrf_token %}
+
+                    <textarea
+                    name="content"
+                    placeholder="What's on your mind?"
+                    required
+                    ></textarea>
+
+                    <button
+                    class="primary-btn"
+                    type="submit"
+                    >
+                        Create Post
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% for post in posts %}
+
+            <div class="post-card">
+
+                <div class="post-user">
+
+                    <div class="post-avatar">
+                        {{ post.user.username|first|upper }}
+                    </div>
+
+                    <div>
+
+                        <a
+                        href="/profile/{{ post.user.id }}/"
+                        style="text-decoration:none;font-weight:600;color:#111827;"
+                        >
+                            {{ post.user.username }}
+                        </a>
+
+                        <br>
+
+                        <small>
+                            {{ post.created_at }}
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <div class="post-content">
+                    {{ post.content }}
+                </div>
+
+                <div class="post-actions">
+
+                    <span>
+                        ❤️ {{ post.like_set.count }}
+                    </span>
+
+                </div>
+
+                <form
+                method="POST"
+                action="/like/{{ post.id }}/"
+                >
+                    {% csrf_token %}
+
+                    <button
+                    class="primary-btn"
+                    type="submit"
+                    >
+                        Like / Unlike
+                    </button>
+
+                </form>
+
+                <br>
+
+                {% if post.user.id == request.session.user_id %}
+
+                <a href="/edit-post/{{ post.id }}/">
+                    <button class="primary-btn">
+                        Edit Post
+                    </button>
+                </a>
+
+                <form
+                method="POST"
+                action="/delete-post/{{ post.id }}/"
+                style="display:inline;"
+                >
+                    {% csrf_token %}
+
+                    <button
+                    class="primary-btn"
+                    type="submit"
+                    >
+                        Delete Post
+                    </button>
+
+                </form>
+
+                {% endif %}
+
+                <br><br>
+
+                <form
+                method="POST"
+                action="/comment/{{ post.id }}/"
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                    class="comment-box"
+                    type="text"
+                    name="text"
+                    placeholder="Write a comment..."
+                    required
+                    >
+
+                    <br><br>
+
+                    <button
+                    class="primary-btn"
+                    type="submit"
+                    >
+                        Comment
+                    </button>
+
+                </form>
+
+                <br>
+
+                {% for comment in comments %}
+
+                    {% if comment.post.id == post.id %}
+
+                    <div
+                    style="
+                    background:#f8fafc;
+                    padding:10px;
+                    border-radius:10px;
+                    margin-bottom:10px;
+                    "
+                    >
+
+                        <b>
+                            {{ comment.user.username }}
+                        </b>
+
+                        :
+
+                        {{ comment.text }}
+
+                    </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div>
+
+            <div class="profile-card">
+
+                <div class="profile-cover"></div>
+
+                <div class="profile-avatar">
+                    M
+                </div>
+
+                <h2>
+                    manshi
+                </h2>
+
+                <p>
+                    Welcome to SocialMedia
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

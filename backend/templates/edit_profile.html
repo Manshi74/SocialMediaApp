@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Profile</title>
+
+</head>
+
+<body>
+
+<h1>
+
+    Edit Profile
+
+</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <label>
+
+        Bio
+
+    </label>
+
+    <br><br>
+
+    <textarea
+        name="bio"
+        rows="8"
+        cols="70"
+    >{{ user.bio }}</textarea>
+
+    <br><br>
+
+    <button type="submit">
+
+        Save Profile
+
+    </button>
+
+</form>
+
+<br>
+
+<a href="/profile/{{ user.id }}/">
+
+    Back To Profile
+
+</a>
+
+</body>
+
+</html>
